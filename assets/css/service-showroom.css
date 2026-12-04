@@ -1,0 +1,21 @@
+.service-showroom header{background:var(--paper);padding-block:8px;border-bottom:1px solid #e5e5e8;}
+.service-showroom header .brand,.service-showroom header nav.links a:not(.btn){color:var(--ink);}
+.service-showroom header .brand-dot{fill:var(--ink);}
+.service-showroom header .menu-toggle span{background:var(--ink);}
+.service-showroom .services-page .page-header{background:#f5f5f7;text-align:center;padding:clamp(105px,10vw,150px) 0 clamp(38px,5vw,75px);}
+.service-showroom .page-header::after,.service-showroom .page-header::before,.service-showroom .page-header .eyebrow{display:none;}
+.service-showroom .services-page .page-header h1{margin:auto;color:var(--ink);font:650 clamp(40px,5.2vw,78px)/1.06 'Inter Tight',sans-serif;letter-spacing:-.055em;}
+.service-showroom .page-header .hero-sub{color:#48484b;max-width:46ch;margin:14px auto 0;text-wrap:balance;}
+.service-showroom .page-header+.section{padding:10px;}
+.service-showroom .page-header+.section>.wrap{max-width:1460px;padding:0;}
+.service-showroom .page-header+.section .section-head{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;}
+.service-showroom .services-page .service-editorial-grid{gap:10px;}
+.service-showroom .services-page .service-editorial-card{align-items:center;text-align:center;border:0;border-radius:0;box-shadow:none;padding:clamp(26px,4vw,56px) 20px;background:#f5f5f7;}
+.service-showroom .services-page .service-editorial-1{background:#101112;}
+.service-showroom .services-page .service-editorial-2{background:#ecf8e9;}
+.service-showroom .service-card-top{display:none;}
+.service-showroom .services-page .service-editorial-card h3{order:-2;font:650 clamp(28px,3vw,46px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.045em;}
+.service-showroom .services-page .service-editorial-card p{order:-1;margin:0;flex:0 1 auto;max-width:46ch;}
+.service-showroom .service-card-bottom{width:min(100%,440px);margin-top:auto;}
+.service-showroom .service-editorial-card .offer-price{color:var(--ink);}
+.service-showroom .service-editorial-1 .offer-price{color:var(--electric);}

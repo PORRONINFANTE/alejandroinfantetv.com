@@ -1,0 +1,29 @@
+/* Shared showroom navigation and centered introductions. */
+.collection-page header {background:var(--paper);padding-block:8px;border-bottom:1px solid var(--line);}
+.collection-page header .brand,.collection-page header nav.links a:not(.btn){color:var(--ink);}
+.collection-page header .brand-dot{fill:var(--ink);}
+.collection-page header .menu-toggle span{background:var(--ink);}
+.collection-page .page-header,.collection-page .contact-hero{background:#f5f5f7;color:var(--ink);text-align:center;padding-block:clamp(100px,9vw,140px) clamp(38px,5vw,76px);}
+.collection-page .page-header::before,.collection-page .contact-hero::before{display:none;}
+.collection-page .page-header h1,.collection-page .contact-hero h1{font:650 clamp(36px,4.7vw,70px)/1.05 var(--site-font);letter-spacing:-.05em;color:var(--ink);margin-inline:auto;max-width:22ch;text-wrap:balance;}
+.collection-page .hero-sub{color:#45454b;margin:16px auto 0;max-width:55ch;text-wrap:pretty;}
+.collection-page .eyebrow{color:#4a4a50;margin-bottom:14px;}
+.collection-page .hero-actions{justify-content:center;margin-top:22px;}
+.collection-page .section-head h2{font-size:clamp(27px,3vw,44px);}
+.collection-offer .plans-grid{gap:14px;}
+.collection-offer .plan-card{background:#f5f5f7;border:1px solid transparent;border-radius:16px;gap:14px;}
+.collection-offer .plan-card.featured{background:#edfaea;border:1px solid #c4ddc1;}
+.collection-offer .plan-card h3,.collection-offer .plan-amount{font-family:var(--site-font);letter-spacing:-.04em;}
+.collection-offer .price-band{border-radius:16px;}
+.collection-offer .price-band-amount{color:var(--electric);}
+.collection-journal .story-card{border-radius:0;border:0;border-top:1px solid #68686c;background:transparent;padding-inline:0;}
+.collection-journal .story-tag{color:var(--electric);}
+.collection-journal .story-card h3{font-size:clamp(23px,2.4vw,36px);}
+.collection-about .about-photo{border-radius:12px;}
+.collection-about .about-facts{gap:20px;border-top:2px solid var(--ink);}
+.collection-contact .contact-grid{gap:12px;text-align:left;}
+.collection-contact .contact-card{background:var(--paper);border:1px solid #dedee3;border-radius:15px;}
+.collection-contact .contact-card h3,.collection-contact .contact-card .c-link{color:var(--ink);}
+.collection-contact .contact-card p{color:#505055;}
+.collection-contact .c-icon{background:var(--electric);color:var(--ink);}
+@media(min-width:980px){.collection-contact .contact-grid{grid-template-columns:repeat(4,minmax(0,1fr));}.collection-contact .contact-card{padding:24px;}}

@@ -8,7 +8,7 @@
   .service-showroom .page-header + .section {padding-inline:14px;}
   .showcase-home .home-services-section .studio-services,
   .service-showroom .services-page .service-editorial-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-columns:minmax(0,1fr);
     gap:10px;
   }
 
@@ -83,7 +83,38 @@
   .service-showroom .services-page .service-editorial-card:hover {transform:none;box-shadow:none;}
 }
 
-@media (max-width:345px) {
+@media (min-width:701px) {
+  .showcase-home .home-services-section > .wrap,
+  .service-showroom .page-header + .section > .wrap {max-width:1120px;}
+  .showcase-home .home-services-section,
+  .service-showroom .page-header + .section {background:linear-gradient(155deg,#f6f6f8 15%,#eff6ef 58%,#fcf0eb);padding:20px clamp(18px,4vw,54px);}
   .showcase-home .home-services-section .studio-services,
-  .service-showroom .services-page .service-editorial-grid {grid-template-columns:minmax(0,1fr);}
+  .service-showroom .services-page .service-editorial-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+
+  :is(.showcase-home .home-services-section .studio-service,
+      .service-showroom .services-page .service-editorial-card) {
+    align-items:flex-start;text-align:left;gap:12px;
+    border:1px solid #fff;border-radius:26px;
+    padding:clamp(24px,3vw,40px);
+    background:radial-gradient(ellipse at 100% 0%,var(--glass-tint,#e9f1fc),transparent 72%),linear-gradient(155deg,#fff,#ffffff9c);
+    box-shadow:inset 0 1px 0 #fff,0 6px 15px -9px #16233645;
+  }
+  :is(.studio-service-2,.service-editorial-2) {--glass-tint:#daf2d7;}
+  :is(.showcase-home .home-services-section .studio-service-4,
+      .service-showroom .services-page .service-editorial-4) {grid-column:1/-1;--glass-tint:#ffded2;}
+  :is(.showcase-home .home-services-section .studio-service-1,
+      .service-showroom .services-page .service-editorial-1) {
+    grid-column:1/-1;
+    background:radial-gradient(ellipse at 100% 0%,#354634,transparent 72%),#151917;
+    border-color:#465448;
+    box-shadow:inset 0 1px 0 #ffffff26,0 8px 19px -12px #142b16a0;
+  }
+  .showcase-home .studio-service .studio-copy h3,
+  .showcase-home .studio-service .studio-copy p {margin-inline:0;}
+  .showcase-home .home-services-section .studio-art,
+  .showcase-home .home-services-section .campaign-platforms {order:0;justify-content:flex-start;}
+  .showcase-home .studio-bottom,
+  .service-showroom .service-card-bottom {margin-top:auto;width:100%;}
+  .showcase-home .home-services-section .studio-service:hover,
+  .service-showroom .services-page .service-editorial-card:hover {transform:none;}
 }

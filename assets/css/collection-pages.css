@@ -27,3 +27,15 @@
 .collection-contact .contact-card p{color:#505055;}
 .collection-contact .c-icon{background:var(--electric);color:var(--ink);}
 @media(min-width:980px){.collection-contact .contact-grid{grid-template-columns:repeat(4,minmax(0,1fr));}.collection-contact .contact-card{padding:24px;}}
+
+.collection-about .process-item {
+  display:grid;
+  grid-template-columns:auto auto minmax(0,1fr);
+  grid-template-rows:auto 1fr;
+  align-items:center;
+  gap:10px;
+  padding:clamp(20px,3vw,30px);
+}
+.collection-about .process-item :is(.process-num,.process-icon,h3) {margin:0;}
+.collection-about .process-icon svg {display:block;}
+.collection-about .process-item p {grid-column:1/-1;align-self:start;}

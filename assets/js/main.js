@@ -51,7 +51,7 @@
       })
       .catch(function(){
         if (usdRate) { updateUsdPrices(true); return; }
-        document.querySelectorAll('#lang-en [data-mxn]').forEach(function(el){ el.textContent = '—'; });
+        document.querySelectorAll('#lang-en [data-mxn]').forEach(function(el){ el.textContent = 'â€”'; });
         document.querySelectorAll('#lang-en .usd-status').forEach(function(el){ el.textContent = 'USD conversion is temporarily unavailable. Contact me for a quote.'; });
       })
       .finally(function(){ clearTimeout(timeout); usdRequest = null; });
@@ -60,19 +60,26 @@
   window.addEventListener('online', function(){ if (document.documentElement.lang === 'en') loadUsdPrices(); });
 
   function reinitReveal(root){
-    if (!root) return;
-    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var items = root.querySelectorAll('.reveal');
-    document.documentElement.classList.add('motion-ready');
-    if (prefersReduced) { items.forEach(function(el){ el.classList.add('in'); }); return; }
-    items.forEach(function(el){ el.classList.remove('in'); });
-    if (!('IntersectionObserver' in window)) { items.forEach(function(el){ el.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function(entries){
+    if (!root || !('IntersectionObserver' in window)) return;
+    var observer = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
-        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        entry.target.classList.toggle('scroll-arrival', entry.isIntersecting);
       });
-    }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
-    items.forEach(function(el){ io.observe(el); });
+    }, {threshold:0, rootMargin:'0px 0px -12% 0px'});
+
+    root.querySelectorAll('main > section:not(:first-of-type)').forEach(function(section){
+      var blocks = section.querySelectorAll(':scope > .wrap > *, :scope > :not(.wrap)');
+      if (!blocks.length) observer.observe(section);
+      blocks.forEach(function(block){
+        if (block.matches('.client-countries .wrap > div')) {
+          Array.from(block.children).forEach(function(item){ observer.observe(item); });
+        } else if (block.matches('.studio-services, .service-editorial-grid, .story-grid, .work-grid, .contact-grid')) {
+          Array.from(block.children).forEach(function(card){ observer.observe(card); });
+        } else {
+          observer.observe(block);
+        }
+      });
+    });
   }
 
   function initHeaderScroll(root){
@@ -193,7 +200,7 @@
       frame=null;var left=grid.getBoundingClientRect().left+3,index=0,best=Infinity;
       cards.forEach(function(card,i){var distance=Math.abs(card.getBoundingClientRect().left-left);if(distance<best){index=i;best=distance;}});
       cards.forEach(function(card,i){card.classList.toggle('is-active',i===index);buttons[i].setAttribute('aria-current',i===index?'true':'false');});
-      hint.textContent=(index+1)+' / '+cards.length+' · '+(english?'Swipe to compare':'Desliza para comparar');
+      hint.textContent=(index+1)+' / '+cards.length+' Â· '+(english?'Swipe to compare':'Desliza para comparar');
       if(phone.matches){grid.setAttribute('tabindex','0');grid.setAttribute('role','region');grid.setAttribute('aria-label',english?'Service plans. Swipe to compare.':'Planes del servicio. Desliza para comparar.');}
       else{grid.removeAttribute('tabindex');grid.removeAttribute('role');grid.removeAttribute('aria-label');}
     }

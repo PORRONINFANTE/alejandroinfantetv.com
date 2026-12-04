@@ -59,31 +59,6 @@
   window.addEventListener('focus', function(){ if (document.documentElement.lang === 'en') loadUsdPrices(); });
   window.addEventListener('online', function(){ if (document.documentElement.lang === 'en') loadUsdPrices(); });
 
-  function reinitReveal(root){
-    if (!root || !('IntersectionObserver' in window)) return;
-    var observer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        entry.target.classList.add('scroll-arrival');
-      });
-    }, {threshold:0, rootMargin:'0px 0px -12% 0px'});
-
-    root.querySelectorAll('main > section:not(:first-of-type)').forEach(function(section){
-      var blocks = section.querySelectorAll(':scope > .wrap > *, :scope > :not(.wrap)');
-      if (!blocks.length) observer.observe(section);
-      blocks.forEach(function(block){
-        if (block.matches('.client-countries .wrap > div')) {
-          Array.from(block.children).forEach(function(item){ observer.observe(item); });
-        } else if (block.matches('.studio-services, .service-editorial-grid, .story-grid, .work-grid, .contact-grid')) {
-          Array.from(block.children).forEach(function(card){ observer.observe(card); });
-        } else {
-          observer.observe(block);
-        }
-      });
-    });
-  }
-
   function initHeaderScroll(root){
     if (!root) return;
     var header = root.querySelector('header');
@@ -100,18 +75,30 @@
     var scrim = root.querySelector('.nav-scrim');
     if (!toggle || !nav || !scrim || toggle.dataset.wired) return;
     toggle.dataset.wired = '1';
-    function closeMenu(){
-      toggle.classList.remove('open'); nav.classList.remove('open');
-      scrim.classList.remove('show'); toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', nav.id);
+    var mobile = window.matchMedia('(max-width:1010px)');
+    function setOpen(open){
+      nav.classList.toggle('open', open);
+      toggle.classList.toggle('open', open);
+      scrim.classList.toggle('show', open);
+      document.documentElement.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', document.documentElement.lang === 'es'
+        ? (open ? 'Cerrar menú' : 'Abrir menú') : (open ? 'Close menu' : 'Open menu'));
     }
+    function closeMenu(){ setOpen(false); }
     toggle.addEventListener('click', function(){
-      var isOpen = nav.classList.toggle('open');
-      toggle.classList.toggle('open', isOpen);
-      scrim.classList.toggle('show', isOpen);
-      toggle.setAttribute('aria-expanded', String(isOpen));
+      setOpen(!nav.classList.contains('open'));
+      if (nav.classList.contains('open')) nav.querySelector('a').focus({preventScroll:true});
     });
-    scrim.addEventListener('click', closeMenu);
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+    scrim.addEventListener('click', function(){ closeMenu(); toggle.focus({preventScroll:true}); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && nav.classList.contains('open')){
+        closeMenu(); toggle.focus({preventScroll:true});
+      }
+    });
+    mobile.addEventListener('change', closeMenu);
+    window.addEventListener('pageshow', closeMenu);
     nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
   }
 
@@ -144,7 +131,7 @@
 
 
   var activeRoot = document.querySelector('.lang-root');
-  if (activeRoot) { initMobileMenu(activeRoot); initHeaderScroll(activeRoot); reinitReveal(activeRoot); }
+  if (activeRoot) { initMobileMenu(activeRoot); initHeaderScroll(activeRoot); }
   document.querySelectorAll('.footer-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });
   document.querySelectorAll('.lang-toggle').forEach(function(link){
     link.addEventListener('click', function(){ try { localStorage.setItem('ai_lang', link.dataset.langSet); } catch (err) {} });

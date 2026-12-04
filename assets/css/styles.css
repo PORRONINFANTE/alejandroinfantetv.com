@@ -938,38 +938,6 @@ nav.links .btn:is(:hover,:focus-visible) {
 
 button,input,select,textarea,code,pre,kbd,samp {font-family:var(--site-font);}
 
-/* Play once when a block enters the reading area. Content remains readable before observation and without JS. */
-@keyframes scroll-arrival {
-  from {opacity:.12;transform:translateY(28px);}
-  to {opacity:1;transform:translateY(0);}
-}
-.scroll-arrival {animation:scroll-arrival 1050ms cubic-bezier(.2,.65,.23,1);}
-@media(prefers-reduced-motion:reduce) {
-  @keyframes quiet-arrival {from{opacity:.34;}to{opacity:1;}}
-  .scroll-arrival {animation:quiet-arrival 780ms ease-out;animation-duration:780ms!important;}
-}
-
-@media(max-width:1010px){
-  nav.links {visibility:hidden;transition:transform .44s cubic-bezier(.16,.76,.22,1),visibility 0s .44s;}
-  nav.links.open {visibility:visible;transition-delay:0s;}
-  nav.links.open > a {animation:menu-arrive .42s ease-out backwards;}
-  nav.links.open > a:nth-child(2){animation-delay:.045s;}
-  nav.links.open > a:nth-child(3){animation-delay:.09s;}
-  nav.links.open > a.btn{animation-delay:.13s;}
-  @keyframes menu-arrive {from{opacity:.15;transform:translateX(14px);}to{transform:translateX(0);}}
-}
-@media(max-width:1010px) and (prefers-reduced-motion:reduce){
-  nav.links,nav.links.open {transform:none;transition:opacity .23s ease,visibility 0s .23s;transition-duration:.23s,0s!important;}
-  nav.links {opacity:0;}
-  nav.links.open {opacity:1;transition-delay:0s;}
-  nav.links.open > a {animation:none;}
-  .nav-scrim {transition-duration:.23s!important;}
-}
-/* A brief opacity-only entrance keeps wheel and trackpad scrolling stable. */
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  @keyframes desktop-arrival {from{opacity:.84;}to{opacity:1;}}
-  .scroll-arrival {animation:desktop-arrival .32s ease-out;}
-}
 /* Keep cards and their hit areas inside narrow phone viewports. */
 @media(max-width:700px){
   .cta {flex-direction:column;align-items:stretch;gap:20px;padding:clamp(22px,6vw,36px);border-radius:20px;}
@@ -980,6 +948,34 @@ button,input,select,textarea,code,pre,kbd,samp {font-family:var(--site-font);}
 }
 @media (hover:none), (pointer:coarse), (max-width:700px){
   header.scrolled {-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--paper);}
-  @keyframes touch-arrival {from{opacity:.82;}to{opacity:1;}}
-  .scroll-arrival {animation:touch-arrival .4s ease-out;animation-duration:.4s!important;}
+}
+
+/* Keep the header anchored while a compact navigation sheet opens beneath it. */
+@media(max-width:1010px){
+  html.menu-open,html.menu-open body {overflow:hidden;}
+  nav.links {
+    position:absolute;top:100%;right:0;left:0;width:100%;max-width:none;height:auto;
+    max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;
+    justify-content:flex-start;align-items:stretch;gap:0;padding:14px max(24px,calc((100vw - 610px)/2)) 26px;
+    border-block:1px solid var(--line);border-radius:0 0 22px 22px;
+    box-shadow:0 16px 32px -24px #0006;transform-origin:top;
+    visibility:hidden;pointer-events:none;opacity:0;transform:translateY(-10px) scaleY(.97);
+    transition:transform .34s cubic-bezier(.2,.75,.22,1),opacity .22s ease,visibility 0s .34s;
+  }
+  nav.links.open {visibility:visible;pointer-events:auto;transform:none;opacity:1;transition-delay:0s;}
+  nav.links > a:not(.lang-toggle) {opacity:0;transform:translateY(-7px);transition:transform .26s ease,opacity .22s ease;}
+  nav.links.open > a:not(.lang-toggle) {opacity:1;transform:none;}
+  nav.links a:not(.btn):not(.lang-toggle) {padding:12px 0;border-bottom:1px solid var(--line);font-size:22px;}
+  nav.links.open a:nth-child(2){transition-delay:35ms;}
+  nav.links.open a:nth-child(3){transition-delay:65ms;}
+  nav.links.open a.btn{transition-delay:90ms;}
+  nav.links a.btn{align-self:flex-start;margin-top:16px;}
+  .nav-scrim {transition:opacity .26s ease;}
+  .menu-toggle {min-height:44px;min-width:44px;}
+}
+@media(max-width:1010px) and (prefers-reduced-motion:reduce){
+  nav.links, nav.links.open, nav.links > a:not(.lang-toggle){transform:none;}
+  nav.links {transition:opacity .2s ease,visibility 0s .2s;transition-duration:.2s,0s!important;}
+  nav.links.open {transition-delay:0s;}
+  .nav-scrim {transition-duration:.2s!important;}
 }

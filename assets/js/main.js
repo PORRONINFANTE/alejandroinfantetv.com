@@ -163,16 +163,27 @@
     var current = 0;
     var timer;
     var visible = true;
+    function nextImage(){
+      return slides[(current + 1) % slides.length].querySelector('img');
+    }
     function advance(){
+      var next = nextImage();
+      if (next && !next.complete) return;
       slides[current].classList.remove('is-current');
       slides[current].setAttribute('aria-hidden', 'true');
       current = (current + 1) % slides.length;
       slides[current].classList.add('is-current');
       slides[current].removeAttribute('aria-hidden');
+      var following = nextImage();
+      if (following) following.loading = 'eager';
     }
     function update(){
       clearInterval(timer);
-      if (visible && !document.hidden) timer = setInterval(advance, 3000);
+      if (visible && !document.hidden) {
+        var next = nextImage();
+        if (next) next.loading = 'eager';
+        timer = setInterval(advance, 3000);
+      }
     }
     if ('IntersectionObserver' in window) {
       visible = false;

@@ -334,7 +334,7 @@ header.scrolled .menu-toggle span{background:var(--ink);}
 .script-step h4{color:#FDFDFF;font-size:17px;font-weight:600;margin-bottom:6px;}
 .script-step p{color:var(--muted-on-dark);font-size:14px;line-height:1.6;}
 
-/* ---------- OFFER CARDS (elara) ---------- */
+/* ---------- OFFER CARDS ---------- */
 .offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
 @media(max-width:760px){.offer-grid{grid-template-columns:1fr;}}
 .offer-card{

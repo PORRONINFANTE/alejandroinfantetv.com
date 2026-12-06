@@ -148,3 +148,26 @@
   .atlas-main {grid-template-columns:minmax(0,1fr);}
   .atlas-main img {width:min(100%,224px);}
 }
+
+/* Refinements to the original homepage compositions. */
+.campaign-feature h1 {font-weight:700;}
+.campaign-feature > p {max-width:36ch;line-height:1.35;}
+.campaign-feature .feature-actions a {min-height:48px;font-weight:600;}
+.creative-display figcaption {color:#45454b;}
+.client-brands .agency-intro h2 {font-weight:650;}
+.atlas-main h2 {text-wrap:balance;}
+.home-page .cta {gap:20px;}
+.home-contact-copy p {margin-top:8px;color:#200803;font-size:17px;}
+.home-page .cta .btn {min-height:48px;}
+.home-page .cta::before {animation:none;}
+@media(max-width:700px) {
+  .campaign-feature {padding-inline:20px;}
+  .campaign-feature > p {font-size:18px;margin:12px auto 19px;}
+  .creative-display {margin-top:27px;}
+  .showcase-home .atlas-caption {font-size:16px;}
+  .showcase-home .agency-mobile-graphic text {font-size:13px;}
+  .home-page .cta {gap:16px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .showcase-home .client-logo-track {animation-play-state:paused;}
+}

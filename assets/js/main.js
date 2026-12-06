@@ -2,11 +2,29 @@
 (function(){
   'use strict';
 
+  // IANA time zones indicate the device's configured region without a network request.
+  function defaultEntryLanguage(){
+    var zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) {}
+    var mexico = /^(?:America\/(?:Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel)|Mexico\/(?:General|BajaSur|BajaNorte))$/;
+    var unitedStates = /^(?:America\/(?:New_York|Detroit|Louisville|Indianapolis|Kentucky\/.+|Indiana\/.+|Chicago|Menominee|North_Dakota\/.+|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Atka|Shiprock)|Pacific\/Honolulu|US\/.+)$/;
+    var canada = /^(?:America\/(?:St_Johns|Halifax|Glace_Bay|Moncton|Goose_Bay|Blanc-Sablon|Toronto|Montreal|Nipigon|Thunder_Bay|Iqaluit|Pangnirtung|Atikokan|Coral_Harbour|Winnipeg|Rainy_River|Resolute|Rankin_Inlet|Regina|Swift_Current|Edmonton|Cambridge_Bay|Inuvik|Yellowknife|Vancouver|Creston|Dawson_Creek|Fort_Nelson|Whitehorse|Dawson)|Canada\/.+)$/;
+    if (mexico.test(zone)) return 'es';
+    if (unitedStates.test(zone) || canada.test(zone)) return 'en';
+
+    var locale = navigator.language || 'es';
+    var region;
+    try { region = new Intl.Locale(locale).region; } catch (err) {}
+    if (region === 'MX') return 'es';
+    if (region === 'US' || region === 'CA') return 'en';
+    return /^es(?:-|$)/i.test(locale) ? 'es' : 'en';
+  }
+
   // Preserve language preference on the root entry; explicit page URLs never auto-switch.
   if (document.body.dataset.languageEntry === 'true' && !location.hash) {
     var preferred = null;
     try { preferred = localStorage.getItem('ai_lang'); } catch (err) {}
-    if (preferred !== 'es' && preferred !== 'en') preferred = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+    if (preferred !== 'es' && preferred !== 'en') preferred = defaultEntryLanguage();
     if (preferred === 'en') {
       var entryTarget = new URL('en/' + (location.protocol === 'file:' ? 'index.html' : ''), location.href);
       entryTarget.search = location.search;

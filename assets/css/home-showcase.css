@@ -1,7 +1,6 @@
 .showcase-home header {background:rgba(253,253,255,.97);padding-block:8px;border-bottom:1px solid #e5e5e8;}
 .showcase-home header .brand,.showcase-home header nav.links a:not(.btn) {color:var(--ink);}
 .showcase-home header .brand-dot {fill:var(--ink);}
-.showcase-home header .menu-toggle span {background:var(--ink);}
 .campaign-feature {background:#f5f5f7;color:var(--ink);text-align:center;padding:clamp(98px,9vw,134px) 16px 22px;overflow:hidden;}
 .campaign-feature h1 {font:650 clamp(41px,5vw,78px)/1.04 var(--site-font);letter-spacing:-.055em;}
 .campaign-feature > p {margin:10px auto 18px;font-size:clamp(18px,2vw,29px);line-height:1.2;text-wrap:balance;}
@@ -154,7 +153,7 @@
 .campaign-feature > p {max-width:36ch;line-height:1.35;}
 .campaign-feature .feature-actions a {min-height:48px;font-weight:600;}
 .creative-display figcaption {color:#45454b;}
-.client-brands .agency-intro h2 {font-weight:650;}
+:is(.client-brands,.home-purpose) .agency-intro h2 {font-weight:650;}
 .atlas-main h2 {text-wrap:balance;}
 .home-page .cta {gap:20px;}
 .home-contact-copy p {margin-top:8px;color:#200803;font-size:17px;}
@@ -168,6 +167,64 @@
   .showcase-home .agency-mobile-graphic text {font-size:13px;}
   .home-page .cta {gap:16px;}
 }
-@media(prefers-reduced-motion:reduce) {
-  .showcase-home .client-logo-track {animation-play-state:paused;}
+
+
+/* Static logos share one surface, separate from the strip above. */
+.brand-directory {
+  padding:clamp(20px,4vw,44px);
+  border-radius:clamp(20px,3vw,30px);
+  background:linear-gradient(155deg,#f8faf8 0%,#edf1ee 80%);
+  border:1px solid #dce4dd;
+  box-shadow:inset 0 1px 0 #fff,0 10px 24px -21px #162a2055;
 }
+.client-brands .brand-directory h2 {
+  margin:0 0 clamp(16px,3vw,28px);
+  padding-bottom:clamp(14px,2vw,20px);
+  border-bottom:1px solid #cdd8ce;
+  text-align:left;
+  color:var(--ink);
+  font-size:clamp(24px,3.6vw,42px);
+  font-weight:650;
+  letter-spacing:-.025em;
+  line-height:1.2;
+  text-transform:none;
+}
+.brand-directory-list {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:clamp(10px,1.8vw,20px) 12px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.brand-directory .client-logo {
+  flex:0 0 calc((100% - 72px)/7);
+  width:auto;
+  height:72px;
+  min-width:0;
+  padding:7px;
+}
+.brand-directory .client-logo img {
+  width:100%;
+  max-width:126px;
+  height:100%;
+  filter:brightness(0);
+  opacity:.8;
+  transform:none;
+}
+/* Keep the internal lettering in these multitone marks legible. */
+.brand-directory .client-logo img:is([src$="td-vip.svg"],[src$="score-baja-1000.svg"],[src$="sema-show.svg"]) {
+  filter:grayscale(1) contrast(1.08);
+  opacity:.95;
+}
+.brand-directory .client-logo img[src$="td-vip.svg"] {transform:scale(.74);}
+@media(max-width:950px) {
+  .brand-directory .client-logo {flex-basis:calc((100% - 36px)/4);}
+}
+@media(max-width:600px) {
+  .brand-directory .client-logo {flex-basis:calc((100% - 12px)/2);height:68px;}
+}
+
+.home-purpose {padding-top:clamp(18px,3vw,40px);}
+.home-purpose .agency-intro {padding-bottom:clamp(8px,2vw,24px);margin-bottom:0;}

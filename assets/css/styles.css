@@ -527,6 +527,7 @@ footer{
 .service-faq{max-width:850px;}
 .service-faq details{border-bottom:1px solid var(--line);padding:24px 0;}
 .service-faq summary{cursor:pointer;font-size:18px;font-weight:600;line-height:1.5;}
+.service-faq .faq-answer{display:flow-root;}
 .service-faq p{font-size:16px;line-height:1.7;color:var(--muted);margin-top:14px;}
 .service-faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px;}
 .contact-card .c-link{overflow-wrap:anywhere;}

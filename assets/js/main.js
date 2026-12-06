@@ -121,6 +121,70 @@
   }
 
   var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.service-faq details').forEach(function(detail){
+    var summary = detail.querySelector('summary');
+    var answer = detail.querySelector('.faq-answer');
+    if (!summary || !answer || typeof answer.animate !== 'function') return;
+
+    var animation;
+    var opening;
+    summary.addEventListener('click', function(event){
+      if (motionQuery.matches && !animation) return;
+      event.preventDefault();
+      var start = detail.open ? answer.getBoundingClientRect().height : 0;
+      opening = animation ? !opening : !detail.open;
+      if (animation) animation.cancel();
+      if (motionQuery.matches) {
+        animation = null;
+        detail.open = opening;
+        return;
+      }
+
+      detail.open = true;
+      var end = opening ? answer.getBoundingClientRect().height : 0;
+      var effect = answer.animate(
+        [{height:start + 'px',overflow:'hidden'},{height:end + 'px',overflow:'hidden'}],
+        {duration:280,easing:'cubic-bezier(.22,.7,.24,1)',fill:'both'}
+      );
+      animation = effect;
+      effect.onfinish = function(){
+        if (animation !== effect) return;
+        detail.open = opening;
+        animation = null;
+        effect.cancel();
+      };
+    });
+  });
+
+  document.querySelectorAll('.campaign-preview').forEach(function(preview){
+    var slides = Array.from(preview.querySelectorAll('.campaign-slide'));
+    if (slides.length < 2) return;
+
+    var current = 0;
+    var timer;
+    var visible = true;
+    function advance(){
+      slides[current].classList.remove('is-current');
+      slides[current].setAttribute('aria-hidden', 'true');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('is-current');
+      slides[current].removeAttribute('aria-hidden');
+    }
+    function update(){
+      clearInterval(timer);
+      if (visible && !document.hidden) timer = setInterval(advance, 3000);
+    }
+    if ('IntersectionObserver' in window) {
+      visible = false;
+      new IntersectionObserver(function(entries){
+        visible = entries[0].isIntersecting;
+        update();
+      }, {threshold:0.25}).observe(preview);
+    }
+    document.addEventListener('visibilitychange', update);
+    update();
+  });
+
   var pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
   document.querySelectorAll('.home-page .hero').forEach(function(hero){
     var home = hero.closest('.home-page');

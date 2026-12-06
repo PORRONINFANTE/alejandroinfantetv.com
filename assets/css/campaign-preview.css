@@ -1,0 +1,129 @@
+.campaign-visual .wrap {max-width:730px;}
+.campaign-preview {margin:0;min-width:0;}
+.campaign-stage {
+  display:grid;
+  justify-items:center;
+  overflow:hidden;
+  border:1px solid #e1e5e1;
+  border-radius:24px;
+  background:#fff;
+}
+.campaign-channels {
+  width:100%;
+  min-width:0;
+  padding:clamp(12px,2.5vw,19px);
+  background:radial-gradient(ellipse at 100% 15%,#36553a,transparent 82%),#171b19;
+  text-align:center;
+}
+.campaign-channels > p {color:var(--electric);font-weight:650;font-size:clamp(13px,1.35vw,18px);line-height:1.15;}
+.campaign-channels .campaign-platforms {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+  margin:10px 0 0;
+}
+.campaign-channels .platform-mark {
+  display:grid;
+  justify-items:center;
+  gap:5px;
+  min-width:0;
+  padding:8px 2px;
+  border:1px solid #ffffff23;
+  border-radius:10px;
+  background:#242c25;
+}
+.campaign-channels .platform-icon,.campaign-channels .platform-icon svg {width:clamp(23px,5.9vw,32px);height:clamp(23px,5.9vw,32px);}
+.campaign-channels .platform-name {font-size:clamp(10px,1.2vw,13px);line-height:1.15;color:var(--paper);}
+
+
+/* The complete photo stays in view; the ad is layered over the original screen. */
+.campaign-phone {width:min(100%,510px);position:relative;margin-top:clamp(22px,5vw,34px);}
+.campaign-phone-photo {display:block;width:100%;height:auto;}
+.campaign-phone-screen {
+  position:absolute;
+  inset:5.31% 34.06% 25.47% 34.68%;
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
+  overflow:hidden;
+  border-radius:2% 13% 13% 2% / 1% 9% 9% 1%;
+  background:#fff;
+  color:var(--ink);
+}
+.campaign-phone-screen::before {
+  content:'';
+  position:absolute;
+  z-index:1;
+  right:6%;
+  top:4%;
+  width:8%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#161616;
+}
+.campaign-slides {display:grid;min-height:0;overflow:hidden;}
+.campaign-slide {
+  display:grid;
+  grid-area:1/1;
+  grid-template-rows:auto minmax(0,1fr);
+  min-height:0;
+  opacity:0;
+  transform:translateX(12%);
+  transition:transform .42s ease,opacity .35s ease;
+}
+.campaign-slide.is-current {opacity:1;transform:none;}
+.campaign-feed-account {
+  display:grid;
+  gap:1px;
+  padding:9% 16% 4% 7%;
+  font-size:clamp(7px,1.8vw,11px);
+  line-height:1.16;
+}
+.campaign-feed-account small {font-size:.85em;color:#4b4b4f;}
+.campaign-feed-ad {display:block;width:100%;height:100%;object-fit:contain;min-height:0;}
+.campaign-feed-actions {padding:2% 7%;border-top:1px solid #ededed;}
+.campaign-feed-actions svg {display:block;width:32%;height:auto;}
+@media(prefers-reduced-motion:reduce){
+  .campaign-slide {transform:none;transition:none;}
+}
+
+/* Campaign tiers each use their own surface and a consistent price hierarchy. */
+.collection-offer .campaign-pricing .plan-card {
+  background:linear-gradient(150deg,#fff,#e5ecf2);
+  border-color:#d5e0e9;
+}
+.collection-offer .campaign-pricing .plan-card.featured {
+  background:linear-gradient(145deg,#f4ffe8,#cee9ba);
+  border-color:#9dc789;
+}
+.collection-offer .campaign-pricing .plan-card.featured h3 {background:transparent;padding:0;}
+.collection-offer .campaign-pricing .plan-card:last-child {
+  background:radial-gradient(ellipse at top right,#433023,transparent 72%),#171b19;
+  color:var(--paper);
+  border-color:#44443e;
+  box-shadow:none;
+}
+.collection-offer .campaign-pricing .plan-card:last-child :is(h3,p:not(.plan-amount),li) {color:var(--paper);}
+.collection-offer .campaign-pricing .plan-card:last-child .plan-amount {color:var(--electric);}
+.collection-offer .campaign-pricing .plan-card:last-child .plan-amount > span:not(.usd-value) {color:#e0e5de;}
+
+.campaign-hero-marks {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  margin-top:15px;
+  opacity:.46;
+  filter:grayscale(1);
+  pointer-events:none;
+}
+.campaign-hero-marks .platform-icon,
+.campaign-hero-marks .platform-icon svg {width:20px;height:20px;}
+
+/* The homepage uses only the phone, without the platform strip. */
+.home-campaign-preview {
+  display:flex;
+  justify-content:center;
+  padding-block:clamp(18px,4vw,48px) 0;
+}
+.home-campaign-preview .campaign-preview {width:min(100%,480px);}
+.home-campaign-preview .campaign-phone {margin-top:0;}

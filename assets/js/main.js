@@ -156,33 +156,38 @@
     });
   });
 
-  document.querySelectorAll('.campaign-preview').forEach(function(preview){
-    var slides = Array.from(preview.querySelectorAll('.campaign-slide'));
-    if (slides.length < 2) return;
+  document.querySelectorAll('.campaign-preview, .creative-display').forEach(function(preview){
+    var groups = Array.from(preview.querySelectorAll('.campaign-slides, .creative-ad-stack'))
+      .map(function(stack){ return Array.from(stack.children); });
+    if (!groups.length) return;
+    var length = groups[0].length;
+    if (length < 2 || groups.some(function(slides){ return slides.length !== length; })) return;
 
+    var interval = preview.classList.contains('creative-display') ? 3200 : 2000;
     var current = 0;
     var timer;
     var visible = true;
-    function nextImage(){
-      return slides[(current + 1) % slides.length].querySelector('img');
+    function nextIndex(){ return (current + 1) % length; }
+    function preloadNext(){
+      groups.forEach(function(slides){ slides[nextIndex()].querySelector('img').loading = 'eager'; });
     }
     function advance(){
-      var next = nextImage();
-      if (next && !next.complete) return;
-      slides[current].classList.remove('is-current');
-      slides[current].setAttribute('aria-hidden', 'true');
-      current = (current + 1) % slides.length;
-      slides[current].classList.add('is-current');
-      slides[current].removeAttribute('aria-hidden');
-      var following = nextImage();
-      if (following) following.loading = 'eager';
+      var next = nextIndex();
+      if (groups.some(function(slides){ return !slides[next].querySelector('img').complete; })) return;
+      groups.forEach(function(slides){
+        slides[current].classList.remove('is-current');
+        slides[current].setAttribute('aria-hidden', 'true');
+        slides[next].classList.add('is-current');
+        slides[next].removeAttribute('aria-hidden');
+      });
+      current = next;
+      preloadNext();
     }
     function update(){
       clearInterval(timer);
       if (visible && !document.hidden) {
-        var next = nextImage();
-        if (next) next.loading = 'eager';
-        timer = setInterval(advance, 1500);
+        preloadNext();
+        timer = setInterval(advance, interval);
       }
     }
     if ('IntersectionObserver' in window) {

@@ -68,7 +68,7 @@
   min-height:0;
   opacity:0;
   transform:translateX(8%);
-  transition:transform .55s cubic-bezier(.2,.68,.25,1),opacity .5s ease-in-out;
+  transition:transform .7s cubic-bezier(.2,.68,.25,1),opacity .65s ease-in-out;
 }
 .campaign-slide.is-current {opacity:1;transform:none;}
 .campaign-feed-account {
@@ -83,7 +83,7 @@
 .campaign-feed-actions {padding:2% 7%;border-top:1px solid #ededed;}
 .campaign-feed-actions svg {display:block;width:32%;height:auto;}
 @media(prefers-reduced-motion:reduce){
-  .campaign-slide {transform:none;transition:opacity .28s ease;transition-duration:.28s!important;}
+  .campaign-slide {transform:none;transition:opacity .34s ease;transition-duration:.34s!important;}
 }
 
 /* Campaign tiers each use their own surface and a consistent price hierarchy. */

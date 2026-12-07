@@ -10,11 +10,43 @@
 .feature-actions a:is(:hover,:focus-visible) {background:var(--electric);color:var(--ink);}
 .creative-display {width:min(100%,590px);margin:34px auto 0;}
 .creative-stack {position:relative;width:100%;aspect-ratio:1.85;}
-.creative-stack img {position:absolute;object-fit:cover;border:4px solid #222;border-radius:16px;box-shadow:0 12px 20px -12px #0007;}
-.creative-stack img:nth-child(2) {width:49%;left:25.5%;top:4%;aspect-ratio:1;z-index:1;}
-.creative-stack img:first-child,.creative-stack img:last-child {width:26%;height:86%;top:8%;}
-.creative-stack img:first-child {left:8%;transform:rotate(-9deg);}
-.creative-stack img:last-child {right:8%;transform:rotate(9deg);}
+.creative-portrait {
+  position:absolute;
+  width:49%;
+  left:25.5%;
+  top:4%;
+  aspect-ratio:1;
+  object-fit:cover;
+  object-position:center 32%;
+  border-radius:14px;
+  box-shadow:0 15px 32px -13px #15161980;
+  z-index:1;
+}
+.creative-ad-stack {
+  position:absolute;
+  display:grid;
+  width:26%;
+  aspect-ratio:338/600;
+  top:11%;
+  overflow:hidden;
+  border-radius:14px;
+  background:#f5f5f7;
+  box-shadow:0 12px 26px -13px #15161965;
+}
+.creative-ad-left {left:6%;transform:rotate(-5deg);--ad-offset:-10%;}
+.creative-ad-right {right:6%;transform:rotate(5deg);--ad-offset:10%;}
+.creative-ad-slide {
+  grid-area:1/1;
+  min-height:0;
+  opacity:0;
+  transform:translateX(var(--ad-offset));
+  transition:opacity .52s ease-in-out,transform .62s cubic-bezier(.22,.68,.25,1);
+}
+.creative-ad-slide.is-current {opacity:1;transform:none;}
+.creative-ad-slide img {display:block;width:100%;height:100%;object-fit:contain;}
+@media(prefers-reduced-motion:reduce){
+  .creative-ad-slide {transform:none;transition:opacity .3s ease;transition-duration:.3s!important;}
+}
 .creative-display figcaption {margin-top:12px;font-size:12px;color:#505056;}
 .showcase-home .home-services-section {padding:10px 0;}
 .showcase-home .home-services-section>.wrap {max-width:1550px;padding-inline:10px;}
@@ -31,19 +63,12 @@
 .showcase-home .home-services-section .studio-art,.showcase-home .home-services-section .campaign-platforms {order:2;max-width:100%;width:100%;height:90px;margin:8px auto 0;justify-content:center;}
 .showcase-home .home-services-section .studio-art svg {width:auto;height:100%;max-width:100%;}
 .showcase-home .studio-bottom {margin:0;padding:0;border:0;gap:10px;}
-@media(max-width:600px){.creative-display{margin-top:24px;}.creative-stack img{border-width:2px;border-radius:10px;}.showcase-home .home-services-section .studio-art{height:74px;}}
-.creative-stack img:nth-child(2){object-position:center 32%;}
+@media(max-width:600px){.creative-display{margin-top:24px;}.showcase-home .home-services-section .studio-art{height:74px;}}
 .home-page .work-grid:has(>.work-card:only-child){grid-template-columns:1fr;}
 .home-page .work-card:only-child .img-box{aspect-ratio:2.65;}
 @media(max-width:620px){.home-page .work-card:only-child .img-box{aspect-ratio:1.65;}}
 
-/* Borderless prints sit behind the portrait with a soft shared palette. */
-.creative-stack img {border:0;border-radius:14px;box-shadow:0 12px 26px -13px #15161965;}
-.creative-stack img:first-child {left:10%;top:11%;transform:rotate(-5deg);}
-.creative-stack img:last-child {right:10%;top:11%;transform:rotate(5deg);}
-.creative-stack img:nth-child(2) {box-shadow:0 15px 32px -13px #15161980;}
-@media(max-width:640px){.creative-stack img{border-radius:9px;}}
-
+@media(max-width:640px){.creative-portrait,.creative-ad-stack{border-radius:9px;}}
 
 /* The industries read as one compact index, with a distinct symbol for each. */
 .industry-experience {padding-block:clamp(40px,7vw,100px);background:var(--paper);}
@@ -164,10 +189,10 @@
   .campaign-feature > p {font-size:18px;margin:12px auto 19px;}
   .creative-display {margin-top:27px;}
   .creative-stack {aspect-ratio:1.72;}
-  .creative-stack img:nth-child(2) {width:53%;left:23.5%;}
-  .creative-stack img:first-child,.creative-stack img:last-child {width:30%;}
-  .creative-stack img:first-child {left:8%;}
-  .creative-stack img:last-child {right:8%;}
+  .creative-portrait {width:53%;left:23.5%;}
+  .creative-ad-stack {width:30%;top:7%;}
+  .creative-ad-left {left:4%;}
+  .creative-ad-right {right:4%;}
   .showcase-home .atlas-caption {font-size:16px;}
   .showcase-home .agency-mobile-graphic text {font-size:13px;}
   .home-page .cta {gap:16px;}

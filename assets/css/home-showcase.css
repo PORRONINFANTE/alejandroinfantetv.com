@@ -163,6 +163,11 @@
   .campaign-feature {padding-inline:20px;}
   .campaign-feature > p {font-size:18px;margin:12px auto 19px;}
   .creative-display {margin-top:27px;}
+  .creative-stack {aspect-ratio:1.72;}
+  .creative-stack img:nth-child(2) {width:53%;left:23.5%;}
+  .creative-stack img:first-child,.creative-stack img:last-child {width:30%;}
+  .creative-stack img:first-child {left:8%;}
+  .creative-stack img:last-child {right:8%;}
   .showcase-home .atlas-caption {font-size:16px;}
   .showcase-home .agency-mobile-graphic text {font-size:13px;}
   .home-page .cta {gap:16px;}

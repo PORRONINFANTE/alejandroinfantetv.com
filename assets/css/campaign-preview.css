@@ -125,5 +125,70 @@
   justify-content:center;
   padding-block:clamp(48px,7vw,84px) clamp(36px,6vw,72px);
 }
-.home-campaign-preview .campaign-preview {width:min(100%,480px);}
-.home-campaign-preview .campaign-phone {margin-top:0;}
+.home-campaign-copy {display:none;}
+.home-campaign-preview .campaign-preview {width:min(100%,650px);}
+.home-campaign-preview .campaign-phone {width:100%;margin-top:0;}
+/* White pixels blend with the page, while the ad overlay keeps its own colors. */
+.home-campaign-preview .campaign-phone-photo {mix-blend-mode:multiply;}
+@media(max-width:700px){
+  .home-campaign-preview {padding-inline:4px;}
+}
+
+@media(min-width:960px){
+  .home-campaign-preview {
+    display:grid;
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    align-items:center;
+    gap:clamp(22px,5vw,72px);
+  }
+  .home-campaign-copy {display:block;}
+  .home-campaign-link {
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    min-height:48px;
+    padding:8px 0;
+    color:var(--ink);
+    border-bottom:2px solid var(--accent);
+    font-size:clamp(22px,3vw,36px);
+    font-weight:650;
+    line-height:1.15;
+    letter-spacing:-.035em;
+  }
+  .home-campaign-link span {color:var(--accent);font-size:1.2em;}
+  .home-campaign-link:hover {color:#a72b15;}
+  .home-campaign-preview .campaign-preview {width:min(100%,500px);justify-self:end;}
+
+  .campaign-hero-marks {gap:18px;margin-top:20px;}
+  .campaign-hero-marks .platform-icon,
+  .campaign-hero-marks .platform-icon svg {width:27px;height:27px;}
+
+  .campaign-visual .wrap {max-width:1120px;}
+  .campaign-visual .campaign-stage {
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);
+    align-items:stretch;
+  }
+  .campaign-visual .campaign-channels {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:clamp(22px,3vw,40px);
+    text-align:left;
+  }
+  .campaign-visual .campaign-channels > p {font-size:clamp(22px,2.3vw,32px);letter-spacing:-.035em;}
+  .campaign-visual .campaign-platforms {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-top:16px;
+  }
+  .campaign-visual .platform-mark {
+    min-height:clamp(84px,8vw,108px);
+    align-content:center;
+    gap:8px;
+    background:linear-gradient(150deg,#ffffff14,#ffffff08);
+  }
+  .campaign-visual .platform-icon,
+  .campaign-visual .platform-icon svg {width:clamp(43px,4vw,52px);height:clamp(43px,4vw,52px);}
+  .campaign-visual .platform-name {font-size:14px;}
+  .campaign-visual .campaign-phone {width:100%;margin-top:0;align-self:center;}
+}

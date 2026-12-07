@@ -182,7 +182,7 @@
       if (visible && !document.hidden) {
         var next = nextImage();
         if (next) next.loading = 'eager';
-        timer = setInterval(advance, 3000);
+        timer = setInterval(advance, 2500);
       }
     }
     if ('IntersectionObserver' in window) {

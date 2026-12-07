@@ -158,3 +158,21 @@
 }
 .showcase-home .studio-service-2 {--home-glass-tint:#daf2d7;}
 .showcase-home .studio-service-4 {--home-glass-tint:#ffded2;}
+
+/* Keep the homepage services in four equal-width positions on desktop. */
+@media(min-width:960px) {
+  .showcase-home .home-services-section :is(.studio-service-1,.studio-service-4),
+  .service-showroom .services-page :is(.service-editorial-1,.service-editorial-4) {grid-column:auto;grid-row:auto;}
+  .showcase-home .home-services-section .campaign-platforms {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    height:auto;
+    gap:7px;
+  }
+  .showcase-home .home-services-section .platform-mark {padding:7px 9px;}
+}
+@media(min-width:1260px) {
+  .showcase-home .home-services-section .campaign-platforms {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}

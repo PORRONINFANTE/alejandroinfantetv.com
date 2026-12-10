@@ -106,6 +106,89 @@
 .collection-offer .campaign-pricing .plan-card:last-child .plan-amount {color:var(--electric);}
 .collection-offer .campaign-pricing .plan-card:last-child .plan-amount > span:not(.usd-value) {color:#e0e5de;}
 
+/* Match the service plans' glass finish, with one panel per section. */
+.campaign-channel-grid,.campaign-step-grid {
+  --row-padding:clamp(12px,2.8vw,30px);
+  --number-size:clamp(26px,3vw,34px);
+  --heading-gap:clamp(8px,1.3vw,14px);
+  border-radius:22px;
+}
+.campaign-channel-grid {
+  padding-inline:var(--row-padding);
+  border:1px solid #e3e6e9;
+  background:radial-gradient(ellipse at 100% 0%,#e9f1fc,transparent 72%),linear-gradient(155deg,#fff,#f7f7f9);
+  box-shadow:inset 0 1px 0 #fff,0 8px 21px -14px #16233660;
+}
+.campaign-channel-card,.campaign-step {padding-block:clamp(14px,2.2vw,24px);}
+.campaign-channel-card + .campaign-channel-card {border-top:1px solid #0a0a0a19;}
+.campaign-card-heading {display:flex;align-items:center;gap:var(--heading-gap);}
+.campaign-card-heading h3 {
+  font-size:clamp(19px,2.5vw,27px);
+  font-weight:650;
+  letter-spacing:-.035em;
+  line-height:1.15;
+}
+.campaign-card-number {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:var(--number-size);
+  aspect-ratio:1;
+  border-radius:50%;
+  font-size:clamp(11px,1.4vw,14px);
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+}
+.campaign-channel-card p,.campaign-step p {
+  margin:4px 0 0 calc(var(--number-size) + var(--heading-gap));
+  max-width:52ch;
+  font-size:clamp(15px,1.5vw,17px);
+  line-height:1.52;
+}
+.campaign-channel-card .campaign-card-number {
+  color:#a9250e;
+  background:#f4290210;
+  box-shadow:inset 0 1px 0 #fff;
+}
+.campaign-channel-logo {
+  display:block;
+  flex:none;
+  margin-inline-start:auto;
+  width:clamp(18px,1.8vw,23px);
+  height:auto;
+}
+.campaign-channel-card p {color:#414548;}
+.campaign-step-grid {
+  list-style:none;
+  margin:0;
+  padding-inline:var(--row-padding);
+  border:1px solid #ffffff24;
+  background:radial-gradient(ellipse at 100% 0%,#203023,transparent 75%),linear-gradient(155deg,#191c1a,#101110);
+  box-shadow:inset 0 1px 0 #ffffff12;
+}
+.campaign-step {position:relative;--step-inset:clamp(14px,2.2vw,24px);}
+.campaign-step .campaign-card-heading {position:relative;z-index:1;}
+.campaign-step .campaign-card-number {background:#253328;color:var(--electric);}
+.campaign-step p {color:#c0c9c2;}
+.campaign-step:not(:last-child)::after {
+  content:'';
+  position:absolute;
+  top:calc(var(--step-inset) + var(--number-size) / 2);
+  bottom:calc(-1 * (var(--step-inset) + var(--number-size) / 2));
+  left:calc(var(--number-size) / 2);
+  width:1px;
+  background:#83fd8052;
+}
+@media(min-width:800px){
+  :is(.campaign-platform-section,.campaign-process-section) > .wrap {
+    display:grid;
+    grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);
+    align-items:start;
+    gap:clamp(34px,6vw,96px);
+  }
+  :is(.campaign-platform-section,.campaign-process-section) .section-head {margin-block:12px 0;}
+}
+
 .campaign-hero-marks {
   display:flex;
   justify-content:center;

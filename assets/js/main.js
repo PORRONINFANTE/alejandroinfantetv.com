@@ -121,6 +121,34 @@
   }
 
   var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Play short entrances once on phones without hiding content before it arrives.
+  if ('IntersectionObserver' in window) {
+    var phoneMotion = window.matchMedia('(max-width:700px)');
+    var entrances = document.querySelectorAll(
+      'main .section-head h2, .studio-art > svg, .studio-service .campaign-platforms,' +
+      ' .agency-mobile-graphic > svg, .campaign-visual .campaign-platforms, .cta h2'
+    );
+    var entranceObserver = new IntersectionObserver(function(entries, observer){
+      if (!phoneMotion.matches || motionQuery.matches) return;
+      entries.forEach(function(entry){
+        if (entry.intersectionRatio < 0.15) return;
+        entry.target.classList.add('phone-arrived');
+        observer.unobserve(entry.target);
+      });
+    }, {threshold:0.15});
+    function updatePhoneEntrances(){
+      entranceObserver.disconnect();
+      if (!phoneMotion.matches || motionQuery.matches) return;
+      entrances.forEach(function(element){
+        if (!element.classList.contains('phone-arrived')) entranceObserver.observe(element);
+      });
+    }
+    phoneMotion.addEventListener('change', updatePhoneEntrances);
+    motionQuery.addEventListener('change', updatePhoneEntrances);
+    updatePhoneEntrances();
+  }
+
   document.querySelectorAll('.service-faq details').forEach(function(detail){
     var summary = detail.querySelector('summary');
     var answer = detail.querySelector('.faq-answer');

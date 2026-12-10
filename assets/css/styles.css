@@ -999,6 +999,15 @@ button,input,select,textarea,code,pre,kbd,samp {font-family:var(--site-font);}
   .nav-scrim {transition-duration:.2s!important;}
 }
 
+/* Phone section entrances enhance visible content without changing layout. */
+@media (max-width:700px) and (prefers-reduced-motion:no-preference) {
+  @keyframes phone-section-arrive {
+    from {opacity:.54;translate:0 10px;}
+    to {opacity:1;translate:0 0;}
+  }
+  .phone-arrived {animation:phone-section-arrive .48s cubic-bezier(.2,.75,.22,1);}
+}
+
 /* Introductions play on page load, independently of scroll and JavaScript. */
 @keyframes page-intro-arrive {
   from {opacity:.35;transform:translateY(-10px);}

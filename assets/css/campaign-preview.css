@@ -154,7 +154,7 @@
   display:block;
   flex:none;
   margin-inline-start:auto;
-  width:clamp(18px,1.8vw,23px);
+  width:clamp(23px,1.8vw,25px);
   height:auto;
 }
 .campaign-channel-card p {color:#414548;}
